@@ -44,6 +44,10 @@ Sent from Firebase console → Messaging → Compose notification → Send test 
 - Background: notification shown in the system tray, tap opens the detail screen ✅
 - Killed: notification shown, delivered after a short delay (normal Doze behaviour) ✅
 
+Screenshots: 
+| Notification Pannel | App(DetailScreen) |
+|---------------------|-------------------|
+| <img width="270" height="549" alt="notification" src="https://github.com/user-attachments/assets/5ad78012-8bb1-4c5d-b639-c9fc002288e4" /> | <img width="270" height="549" alt="Screenshot Post 2" src="https://github.com/user-attachments/assets/f6190773-b4ff-4ef0-b2a9-b9b3f2414be6" /> |
 
 ## Architecture (MVVM)
 ```
