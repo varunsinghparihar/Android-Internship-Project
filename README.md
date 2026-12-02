@@ -1,15 +1,15 @@
 # Android Internship Project  
-An Android app that have 4 activities:
+A single-Activity Android app built with Jetpack Compose, with 4 screens:
 1. Home(MainScreen) 
 2. List View(ListScreen) 
 3. Detail of List Elements(DetailScreen) 
 4. Open Links(BrowserScreen)
 
-### Function of each activity 
-Home page is just for navigation between List and Browser Activity.
+### Function of each screen 
+The Home screen is just for navigation between List and Browser Activity.
 The list fetches posts from the JSONPlaceholder REST API, caches them locally with Room, and keeps working offline.
 The DetailScreen shows description of selected list element with name of element on top.
-The BrowserScreen has text field where you can enter the url and it will open it on browser.
+The BrowserScreen has text field where you can enter the url, and it will open it on browser.
 
 ## Screenshots
 | Home | List | Offline Error | Detail | Browser |
@@ -19,7 +19,7 @@ The BrowserScreen has text field where you can enter the url and it will open it
 ## Features
 - All screens are build with Compose Navigation
 - Live data from https://jsonplaceholder.typicode.com/posts in ListScreen
-- Offline support: last-synced data is shown without a connection of list
+- Offline support: the list shows last-synced data without a connection 
 - Pull-to-refresh in ListScreen to sync from the API
 - Visible loading spinner and error message with Retry when internet is not available while opening first time
 - BrowserScreen has implicit intent to open a URL
@@ -29,14 +29,25 @@ The BrowserScreen has text field where you can enter the url and it will open it
 - Retrofit + Gson (networking)
 - Room (local database)
 - Coroutines and Flow
-- ViewModel (MVVM)
+- ViewModel + StateFlow, `collectAsStateWithLifecycle` (MVVM)
+- Manual `ViewModelProvider.Factory` for dependency injection (no Hilt)
 
-## Architecture of recyclerViewActivity
+## Architecture (MVVM)
 ```
-Compose UI  →  ViewModel  →  Repository  →  Retrofit (network)
-                                         ↘  Room (local cache)
+UI (Compose screens)
+   ↓ events        ↑ StateFlow<UiState>
+ViewModel (PostViewModel, DetailViewModel)
+   ↓
+Repository (PostRepository)
+   ↓                    ↓
+Retrofit (network)    Room (local cache)
 ```
-Room is the single source of truth. The Repository fetches from the API, writes the result into Room, and the UI observes Room through a Flow. If the network call fails, the UI keeps showing the cached data.
+
+- Each screen has a ViewModel exposing a StateFlow of Loading / Success / Error.
+- Composables only render state and forward events like onRefresh() and onItemClick(id). They never touch Retrofit or Room.
+- ViewModels get the PostRepository through a manual ViewModelProvider.Factory. The repository is created once in InternshipApp.
+- Room is the single source of truth. A refresh writes API data into Room, and the UI observes Room through a Flow.
+- State survives rotation because it lives in the ViewModel, so there is no re-fetch.
 
 ## Setup
 1. Clone the repo: [`git clone <repo-url>`](https://github.com/varunsinghparihar/Android-Internship-Project.git)
@@ -46,8 +57,24 @@ Room is the single source of truth. The Repository fetches from the API, writes 
 
 ## Project Structure
 ```
-<package>/
-├── data/      (PostEntity, PostDao, AppDatabase, PostRepository, PostApi)
-├── ui/        (MainScreen, ListScreen, DetailScreen, BrowserScreen, theme)
-└── viewmodel/ (PostViewModel)
+com.example.internship_project/
+├── MainActivity.kt
+├── MainScreen.kt
+├── InternshipApp.kt
+├── browserActivity/
+│   └── BrowserScreen.kt
+├── recyclerViewActivity/
+│   ├── ListScreen.kt
+│   ├── DetailScreen.kt
+│   ├── DetailViewModel.kt
+│   ├── Factory.kt
+│   └── API/
+│       ├── Post.kt
+│       ├── PostApi.kt (Retrofit interface + RetrofitInstance)
+│       ├── PostEntity.kt
+│       ├── PostDao.kt
+│       ├── AppDatabase.kt
+│       ├── PostRepository.kt
+│       └── PostViewModel.kt (with PostUiState)
+└── ui/theme/
 ```
