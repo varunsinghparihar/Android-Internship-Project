@@ -6,10 +6,10 @@ A single-Activity Android app built with Jetpack Compose, with 4 screens:
 4. Open Links(BrowserScreen)
 
 ### Function of each screen 
-The Home screen is just for navigation between List and Browser Activity.
-The list fetches posts from the JSONPlaceholder REST API, caches them locally with Room, and keeps working offline.
-The DetailScreen shows description of selected list element with name of element on top.
-The BrowserScreen has text field where you can enter the url, and it will open it on browser.
+1. The Home screen is just for navigation between List and Browser Activity.
+2. The list fetches posts from the JSONPlaceholder REST API, caches them locally with Room, and keeps working offline.
+3. The DetailScreen shows description of selected list element with name of element on top.
+4. The BrowserScreen has text field where you can enter the url, and it will open it on browser.
 
 ## Screenshots
 | Home | List | Offline Error | Detail | Browser |
