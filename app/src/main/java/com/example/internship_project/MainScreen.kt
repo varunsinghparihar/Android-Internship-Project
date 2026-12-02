@@ -27,11 +27,11 @@ import androidx.compose.ui.unit.sp
 @Preview(showBackground = true)
 @Composable
 fun HomeScreenPreview() {
-    MainScreen(onListClick = {}, onBrowserClick = {})
+    MainScreen(onListClick = {}, onBrowserClick = {}, onLogoutClick = {})
 }
 
 @Composable
-fun MainScreen(onListClick: () -> Unit, onBrowserClick: () -> Unit) {
+fun MainScreen(onListClick: () -> Unit, onBrowserClick: () -> Unit, onLogoutClick: () -> Unit) {
     Surface(modifier = Modifier.fillMaxSize()) {
         Box(
             modifier = Modifier
@@ -55,7 +55,7 @@ fun MainScreen(onListClick: () -> Unit, onBrowserClick: () -> Unit) {
                 Button(
                     onClick = onListClick,
                     modifier = Modifier
-                        .width(100.dp)
+                        .width(160.dp)
                         .height(50.dp)
                 ) { Text("List", fontSize = 20.sp) }
                 Spacer(Modifier.height(20.dp))
@@ -65,6 +65,13 @@ fun MainScreen(onListClick: () -> Unit, onBrowserClick: () -> Unit) {
                         .width(160.dp)
                         .height(50.dp)
                 ) { Text("Open Link", fontSize = 20.sp) }
+                Spacer(Modifier.height(20.dp))
+                Button(
+                    onClick = onLogoutClick,
+                    modifier = Modifier
+                        .width(160.dp)
+                        .height(50.dp)
+                    ) { Text("Logout", fontSize = 20.sp) }
             }
         }
     }
