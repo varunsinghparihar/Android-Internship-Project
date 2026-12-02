@@ -32,6 +32,19 @@ A single-Activity Android app built with Jetpack Compose, with 4 screens:
 - ViewModel + StateFlow, `collectAsStateWithLifecycle` (MVVM)
 - Manual `ViewModelProvider.Factory` for dependency injection (no Hilt)
 
+## Push notifications (FCM)
+- The app registers with FCM on launch and logs the device token (Logcat tag `FCM`).
+- `MyFirebaseService` overrides `onNewToken` and `onMessageReceived`, and shows a notification via `NotificationCompat` on the `general_notifications` channel (Android 8+).
+- Android 13+: the `POST_NOTIFICATIONS` permission is requested at startup.
+- Tapping a notification deep-links to `detail/{postId}`, using the `postId` custom data key. If the user is logged out, they see login first.
+
+### Testing
+Sent from Firebase console → Messaging → Compose notification → Send test message (with custom data `postId = 2`):
+- Foreground: notification shown ✅
+- Background: notification shown in the system tray, tap opens the detail screen ✅
+- Killed: notification shown, delivered after a short delay (normal Doze behaviour) ✅
+
+
 ## Architecture (MVVM)
 ```
 UI (Compose screens)

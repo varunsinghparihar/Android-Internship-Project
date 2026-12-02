@@ -10,5 +10,9 @@ class InternshipApp : Application() {
     val repository by lazy {
         PostRepository(RetrofitInstance.api, AppDatabase.getInstance(this).postDao())
     }
+    override fun onCreate() {
+        super.onCreate()
+        NotiHelper.createChannel(this)
+    }
 }
 
