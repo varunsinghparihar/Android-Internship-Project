@@ -77,7 +77,11 @@ Retrofit (network)    Room (local cache)
 com.example.internship_project/
 ├── MainActivity.kt
 ├── MainScreen.kt
-├── InternshipApp.kt
+├── authentication/
+│   ├── Auth repository.kt
+│   ├── AuthViewModel.kt
+│   ├── GoogleSignIn.kt
+│   └── LoginScreen.kt
 ├── browserActivity/
 │   └── BrowserScreen.kt
 ├── recyclerViewActivity/
@@ -93,5 +97,8 @@ com.example.internship_project/
 │       ├── AppDatabase.kt
 │       ├── PostRepository.kt
 │       └── PostViewModel.kt (with PostUiState)
+├── InternshipApp.kt
+├── MyFirebaseService.kt
+├── NotiHelper.kt
 └── ui/theme/
 ```
