@@ -1,0 +1,12 @@
+{
+  "name": "push-trigger",
+  "version": "1.0.0",
+  "description": "Sends an FCM push when a new document is added to Firestore",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  }
+}
