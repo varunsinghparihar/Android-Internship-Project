@@ -27,6 +27,7 @@ A single-Activity Android app built with Jetpack Compose, with 5 screens:
 - BrowserScreen has implicit intent to open a URL
 - Email/password and Google sign-in with Firebase Authentication; session persists across restarts
 - Push notifications via FCM, triggered by new Firestore documents
+- Also sends notification after Login event
 
 ## Tech Stack
 - Kotlin, Jetpack Compose, Navigation Compose
@@ -46,7 +47,22 @@ A single-Activity Android app built with Jetpack Compose, with 5 screens:
 - Logged-out users are sent to the login screen; logout clears the session.
 - Auth state is handled by AuthViewModel (via AuthRepository) with a Loading / Success / Error UI state, including errors like a wrong password or an existing email.
 
-## Push notifications (FCM)
+## Authentication flow
+1. AuthViewModel.user starts from FirebaseAuth.currentUser and follows an auth-state listener.
+2. If the user is null, the app shows LoginScreen. Otherwise it shows the app content.
+3. Because Firebase persists the session, a logged-in user skips the login screen on the next launch.
+4. Logout calls FirebaseAuth.signOut(), the listener fires, and the app returns to the login screen.
+
+## Notification
+### Event-triggered notification (login)
+A notification triggered by a real in-app event: login success ("Welcome" for a new user, "Welcome back" for a returning user) and login failure ("Login failed" with the error). AuthViewModel emits a LoginEvent when a sign-in attempt finishes (email sign-up, email login or Google). MainActivity collects it and calls NotiHelper.show(...).
+
+Screenshot:
+| Login Successful Notification |
+|-------------------------------|
+| <img width="300" height="619" alt="Notification Login" src="https://github.com/user-attachments/assets/4cacccfa-9887-4b4f-a189-072704128fcd" /> |
+
+### Push notifications (FCM)
 - The app registers with FCM on launch and logs the device token (Logcat tag `FCM`).
 - `MyFirebaseService` overrides `onNewToken` and `onMessageReceived`, and shows a notification via `NotificationCompat` on the `general_notifications` channel (Android 8+).
 - Android 13+: the `POST_NOTIFICATIONS` permission is requested at startup.
