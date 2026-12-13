@@ -14,9 +14,9 @@ A single-Activity Android app built with Jetpack Compose, with 5 screens:
 5. The LoginScreen lets the user register or sign in with email and password, or with Google; the rest of the app is only reachable when signed in.
 
 ## Screenshots
-| Home | List | Offline Error | Detail | Browser |
-|------|------|---------------|--------|---------|
-| <img width="270" height="549" alt="Screenshot Home" src="https://github.com/user-attachments/assets/109b2b20-ec59-438a-829e-ff3b18370c50" /> | <img width="270" height="549" alt="Screenshot List Screen" src="https://github.com/user-attachments/assets/d0b739ad-1a9d-41ac-9a24-a1d64410597f" /> | <img width="270" height="549" alt="Screenshot Offline List" src="https://github.com/user-attachments/assets/7369f8cc-2f31-47c0-b8e1-d41a13ba1a06" /> | <img width="270" height="549" alt="Screenshot Detail Screen" src="https://github.com/user-attachments/assets/2e03268c-1868-453b-b28b-124c9d3865a8" /> | <img width="270" height="549" alt="Screenshot Browser" src="https://github.com/user-attachments/assets/78fcb4a3-b08c-47b2-9c02-27d1628e8d51" /> |
+| Login | Home | List | Offline Error | Detail | Browser |
+|-------|------|------|---------------|--------|---------|
+| <img width="270" height="549" alt="Screenshot Login Screen" src="https://github.com/user-attachments/assets/029482df-d930-4707-aca6-7ef1e36e8242" /> | <img width="270" height="549" alt="New Screenshot Home" src="https://github.com/user-attachments/assets/b22494d4-81d3-4fb1-ad8d-f0fe8b750faa" /> | <img width="270" height="549" alt="Screenshot List Screen" src="https://github.com/user-attachments/assets/d0b739ad-1a9d-41ac-9a24-a1d64410597f" /> | <img width="270" height="549" alt="Screenshot Offline List" src="https://github.com/user-attachments/assets/7369f8cc-2f31-47c0-b8e1-d41a13ba1a06" /> | <img width="270" height="549" alt="Screenshot Detail Screen" src="https://github.com/user-attachments/assets/2e03268c-1868-453b-b28b-124c9d3865a8" /> | <img width="270" height="549" alt="Screenshot Browser" src="https://github.com/user-attachments/assets/78fcb4a3-b08c-47b2-9c02-27d1628e8d51" /> |
  
 ## Features
 - All screens are built with Compose Navigation
@@ -76,6 +76,11 @@ Each test = adding a new `posts` document in Firestore while the server script i
 - Foreground: notification shown ✅
 - Background: notification in the system tray, tap opens the detail screen ✅
 - Killed: notification shown after a short delay (normal Doze behaviour), tap opens the detail screen ✅
+
+Screenshots:
+| 1. Firestore document (the event) | 2. Server sends the push | 3. Notification received | 4. Detail screen opened |
+|---|---|---|---|
+| <img width="710" height="491" alt="Firebase Document" src="https://github.com/user-attachments/assets/b6e05527-1731-4b98-a131-db65da31f6a0" /> | <img width="897" height="153" alt="Terminal" src="https://github.com/user-attachments/assets/31854f69-6799-4fab-80a1-a5152ef78eff" /> | <img width="201" height="421" alt="Notification Test" src="https://github.com/user-attachments/assets/3cf71edc-f508-40f2-9add-40bade28b075" /> | <img width="191" height="433" alt="Screenshot Post 6" src="https://github.com/user-attachments/assets/6ce8415c-6d8e-47eb-a066-8e16491a284e" /> |
 
 ### Earlier manual test (Firebase console only)
 Sent from Firebase console → Messaging → Compose notification → Send test message (with custom data `postId = 2`):
