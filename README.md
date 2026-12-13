@@ -55,7 +55,7 @@ A single-Activity Android app built with Jetpack Compose, with 5 screens:
 
 ## Notification
 ### Event-triggered notification (login)
-A notification triggered by a real in-app event: login success ("Welcome" for a new user, "Welcome back" for a returning user) and login failure ("Login failed" with the error). AuthViewModel emits a LoginEvent when a sign-in attempt finishes (email sign-up, email login or Google). MainActivity collects it and calls NotiHelper.show(...).
+A notification triggered by a real in-app event: login success ("Welcome" for a new user, "Welcome back" for a returning user) and login failure ("Login failed" with the error). AuthViewModel emits a LoginEvent when a sign-in attempt finishes (email sign-up, email login or Google). MainActivity collects it and calls NotiHelper.show(...). It fires only on an actual sign-in, not when the app reopens with a restored session.
 
 Screenshot:
 | Login Successful Notification |
