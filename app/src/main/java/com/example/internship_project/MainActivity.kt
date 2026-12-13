@@ -14,6 +14,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -23,6 +24,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.internship_project.authentication.AuthViewModel
+import com.example.internship_project.authentication.LoginEvent
 import com.example.internship_project.authentication.LoginScreen
 import com.example.internship_project.browserActivity.BrowserScreen
 import com.example.internship_project.recyclerViewActivity.DetailScreen
@@ -65,6 +67,23 @@ class MainActivity : ComponentActivity() {
                 val navController = rememberNavController()
                 val authVm: AuthViewModel = viewModel(factory = AppViewModelProvider.Factory)
                 val user by authVm.user.collectAsStateWithLifecycle()
+                val context = LocalContext.current
+                LaunchedEffect(Unit) {
+                    authVm.loginEvents.collect { event ->
+                        when (event) {
+                            is LoginEvent.Success -> NotiHelper.show(
+                                context,
+                                if (event.isNewUser) "Welcome" else "Login successful",
+                                if (event.isNewUser) "Welcome, ${event.name ?: "there"}!"
+                                else "Welcome back, ${event.name ?: "there"}!",
+                                null
+                            )
+                            is LoginEvent.Failure -> NotiHelper.show(
+                                context, "Login failed", event.message, null
+                            )
+                        }
+                    }
+                }
                 if (user == null) LoginScreen(authVm)
 
                 else {

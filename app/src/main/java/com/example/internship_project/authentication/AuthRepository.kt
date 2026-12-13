@@ -14,10 +14,18 @@ class AuthRepository(private val auth: FirebaseAuth = FirebaseAuth.getInstance()
         auth.addAuthStateListener(l)
         awaitClose { auth.removeAuthStateListener(l) }
     }
-    suspend fun signUp(e: String, p: String) { auth.createUserWithEmailAndPassword(e, p).await() }
-    suspend fun signIn(e: String, p: String) { auth.signInWithEmailAndPassword(e, p).await() }
-    suspend fun signInWithGoogle(idToken: String) {
-        auth.signInWithCredential(GoogleAuthProvider.getCredential(idToken, null)).await()
-    }
+
+    suspend fun signUp(e: String, p: String): Boolean =
+        auth.createUserWithEmailAndPassword(e, p).await().additionalUserInfo?.isNewUser ?: true
+
+    suspend fun signIn(e: String, p: String): Boolean =
+        auth.signInWithEmailAndPassword(e, p).await().additionalUserInfo?.isNewUser ?: false
+
+    suspend fun signInWithGoogle(idToken: String): Boolean =
+        auth.signInWithCredential(GoogleAuthProvider.getCredential(idToken, null))
+            .await().additionalUserInfo?.isNewUser ?: false
+
+    fun currentName(): String? = auth.currentUser?.let { it.displayName ?: it.email }
+
     fun signOut() = auth.signOut()
 }
